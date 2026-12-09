@@ -5,7 +5,7 @@ import traceback
 from time import perf_counter
 from sanic import Blueprint
 from sanic.request import Request
-from sanic.response import HTTPResponse, json, file
+from sanic.response import HTTPResponse, json, file, empty
 from sanic_ext import render
 
 from printer.validator import validator, odoo_validator
@@ -55,6 +55,10 @@ async def index(request: Request):
 @printer.get("/favicon.ico")
 async def favico(request: Request):
     return await file("printer/static/favicon.ico")
+
+@printer.get("/service-worker.js")
+async def ignore_sw(request: Request) -> HTTPResponse:
+    return empty(status=204)
 
 @printer.post("/job")
 @validator
